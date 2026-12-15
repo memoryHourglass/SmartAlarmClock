@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Button xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="56dp"
+    android:background="@drawable/bg_pill"
+    android:fontFamily="sans-serif-medium"
+    android:gravity="center"
+    android:minHeight="56dp"
+    android:minWidth="0dp"
+    android:paddingLeft="8dp"
+    android:paddingRight="8dp"
+    android:stateListAnimator="@null"
+    android:textAllCaps="false"
+    android:textColor="@color/white"
+    android:textSize="14sp" />

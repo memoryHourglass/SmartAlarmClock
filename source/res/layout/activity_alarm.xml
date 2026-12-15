@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_screen"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:paddingLeft="26dp"
+    android:paddingRight="26dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0.12"
+        android:text="该起床了"
+        android:textColor="@color/accent"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/tvClock"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:fontFamily="sans-serif-light"
+        android:includeFontPadding="false"
+        android:letterSpacing="0.02"
+        android:text="07:00"
+        android:textColor="@color/white"
+        android:textSize="86sp" />
+
+    <TextView
+        android:id="@+id/tvWhere"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:gravity="center"
+        android:text=""
+        android:textColor="@color/dim"
+        android:textSize="16sp" />
+
+    <Button
+        android:id="@+id/btnStop"
+        style="@style/CardBtnAccent"
+        android:layout_width="match_parent"
+        android:layout_height="62dp"
+        android:layout_marginTop="56dp"
+        android:text="关闭闹钟"
+        android:textSize="18sp" />
+
+    <Button
+        android:id="@+id/btnSnooze"
+        style="@style/GhostBtn"
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
+        android:layout_marginTop="14dp"
+        android:minHeight="54dp"
+        android:text="再睡 5 分钟" />
+</LinearLayout>
