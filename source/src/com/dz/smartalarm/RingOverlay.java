@@ -92,7 +92,7 @@ public class RingOverlay {
         root.setPadding(dp(c, 32), dp(c, 32), dp(c, 32), dp(c, 32));
 
         TextView title = new TextView(c);
-        title.setText("该起床了");
+        title.setText("闹钟响了");
         title.setTextColor(0xFFFF7A45);
         title.setTextSize(16);
         title.setGravity(Gravity.CENTER);
@@ -105,7 +105,7 @@ public class RingOverlay {
         String label = p.ringLabel();
         TextView where = new TextView(c);
         where.setText((label == null || label.trim().isEmpty())
-                ? pl.name + " · 起床时间到"
+                ? pl.name + " · 闹钟时间到"
                 : pl.name + " · " + label.trim());
         where.setTextColor(0xFF8A93A6);
         where.setTextSize(17);
@@ -126,7 +126,7 @@ public class RingOverlay {
             }
         });
 
-        Button snooze = mkBtn(c, "再睡 5 分钟", 0xFF1B2230, false);
+        Button snooze = mkBtn(c, "稍后提醒（5 分钟）", 0xFF1B2230, false);
         snooze.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 send(c, RingService.ACTION_SNOOZE);

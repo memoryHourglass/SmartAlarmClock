@@ -205,7 +205,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="22dp"
                 android:fontFamily="sans-serif-medium"
-                android:text="今晚生效"
+                android:text="生效地点"
                 android:textColor="@color/white"
                 android:textSize="15sp" />
 

@@ -13,7 +13,7 @@
         android:layout_height="wrap_content"
         android:fontFamily="sans-serif-medium"
         android:letterSpacing="0.12"
-        android:text="该起床了"
+        android:text="闹钟响了"
         android:textColor="@color/accent"
         android:textSize="16sp" />
 
@@ -55,5 +55,5 @@
         android:layout_height="54dp"
         android:layout_marginTop="14dp"
         android:minHeight="54dp"
-        android:text="再睡 5 分钟" />
+        android:text="稍后提醒（5 分钟）" />
 </LinearLayout>

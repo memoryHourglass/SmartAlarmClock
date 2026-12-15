@@ -11,8 +11,8 @@ public class WifiHelper {
 
     /**
      * 一个 WiFi 拆成多个 SSID 时，尾巴无非是编号或频段：
-     * 文明上网 / 文明上网2 / 文明上网3 / 文明上网-5G / 中国星网-5G。
-     * 只认数字（1~2 位）和频段标记 —— 「文明上网邻居」的尾巴是「邻居」，不剥，也就不会被误认。
+     * 例：HomeWiFi / HomeWiFi2 / HomeWiFi3 / HomeWiFi-5G / HomeWiFi_2.4G。
+     * 只认数字（1~2 位）和频段标记 —— 尾巴是「Guest」这类文字的（如 HomeWiFiGuest）不剥，也就不会被误认。
      */
     private static final Pattern TAIL_ONE = Pattern.compile(
             "(?i)[-_ ]?(?:2\\.4g|5g|24g|\\d{1,2})$");
@@ -63,8 +63,8 @@ public class WifiHelper {
 
     /**
      * 当前 WiFi 是否属于某个已保存的名字。
-     * 剥掉编号/频段后比基名：「文明上网」「文明上网2」「文明上网3」「文明上网-5G」算同一组。
-     * 但「文明上网邻居」剥不动，基名不同，不会被误认成自己家。
+     * 剥掉编号/频段后比基名：「HomeWiFi」「HomeWiFi2」「HomeWiFi-5G」算同一组。
+     * 但「HomeWiFiGuest」剥不动，基名不同，不会被误认。
      */
     public static boolean match(String cur, String saved) {
         String a = norm(cur);

@@ -20,7 +20,7 @@
         android:layout_height="wrap_content"
         android:fontFamily="sans-serif-light"
         android:includeFontPadding="false"
-        android:text="05:50"
+        android:text="07:00"
         android:textColor="@color/white"
         android:textSize="24sp" />
 

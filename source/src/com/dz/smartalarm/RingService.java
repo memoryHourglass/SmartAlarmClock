@@ -20,7 +20,7 @@ import android.os.Vibrator;
 /**
  * 响铃服务：声音和振动全在这里，不依赖界面。
  * 界面（AlarmActivity）起不来、被 ROM 拦掉后台启动时，照样会响会震，
- * 通知里带「关闭 / 再睡 5 分钟」两个动作，点通知也能进界面。
+ * 通知里带「关闭 / 稍后提醒（5 分钟）」两个动作，点通知也能进界面。
  */
 public class RingService extends Service {
 
@@ -124,7 +124,7 @@ public class RingService extends Service {
         if (pid == null || pid.isEmpty()) pid = p.loc();
         String label = curLabel != null ? curLabel : p.ringLabel();
         Prefs.Place pl = p.place(pid);
-        if (label == null || label.trim().isEmpty()) return pl.name + " 起床时间到";
+        if (label == null || label.trim().isEmpty()) return pl.name + " · 闹钟时间到";
         return pl.name + " · " + label.trim();
     }
 
@@ -264,7 +264,7 @@ public class RingService extends Service {
             b = new Notification.Builder(this);
         }
         b.setSmallIcon(R.drawable.ic_launcher)
-                .setContentTitle(ov ? "该起床了 · 点这里关闭" : "该起床了 · 缺悬浮窗权限，界面弹不出来")
+                .setContentTitle(ov ? "闹钟响了 · 点这里关闭" : "闹钟响了 · 缺悬浮窗权限，界面弹不出来")
                 .setContentText(whereText())
                 .setSubText(diag)
                 .setStyle(new Notification.BigTextStyle().bigText(
@@ -280,7 +280,7 @@ public class RingService extends Service {
         try {
             Icon ic = Icon.createWithResource(this, R.drawable.ic_launcher);
             b.addAction(new Notification.Action.Builder(ic, "关闭", stopPi).build());
-            b.addAction(new Notification.Action.Builder(ic, "再睡 5 分钟", snoozePi).build());
+            b.addAction(new Notification.Action.Builder(ic, "稍后提醒（5 分钟）", snoozePi).build());
         } catch (Throwable ignored) { }
 
         return b.build();

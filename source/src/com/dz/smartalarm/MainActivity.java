@@ -74,7 +74,7 @@ public class MainActivity extends Activity {
                 Scheduler.refresh(MainActivity.this);
                 bind();
                 Toast.makeText(MainActivity.this,
-                        checked ? "明天休息，全部闹钟不响" : "明天正常上班", Toast.LENGTH_SHORT).show();
+                        checked ? "已开启明天休息：全部闹钟不响" : "已关闭明天休息：闹钟正常响", Toast.LENGTH_SHORT).show();
             }
         });
 
@@ -175,7 +175,7 @@ public class MainActivity extends Activity {
         tvWifiStatus.setText(wifi);
     }
 
-    /** 主页「今晚生效」：每个互斥组一张卡片（分段选择），常驻地点一张卡片（开关） */
+    /** 主页「生效地点」：每个互斥组一张卡片（分段选择），常驻地点一张卡片（开关） */
     private void bindTonight() {
         llPlaces.removeAllViews();
         final Prefs p = Prefs.get(this);
@@ -455,9 +455,9 @@ public class MainActivity extends Activity {
         if (needCard) {
             cardSetup.setVisibility(View.VISIBLE);
             if (ssid == null) {
-                tvSetupNow.setText("现在读不到 WiFi。在家里或宿舍连上 WiFi，并允许「位置信息」权限，再回来点这个按钮。");
+                tvSetupNow.setText("现在读不到 WiFi。请到常去的地点连上 WiFi，并允许「位置信息」权限，再回来点这个按钮。");
             } else {
-                tvSetupNow.setText("当前 WiFi 是「" + ssid + "」。如果这是家里/宿舍/别的常去地点的 WiFi，点下面按钮认领它 —— 带 2、3、-5G 的分身会自动认出来，也可以之后在设置里手动加别的 WiFi 名。");
+                tvSetupNow.setText("当前 WiFi 是「" + ssid + "」。如果这是某个常去地点的 WiFi，点下面按钮认领它 —— 带 2、3、-5G 的同类名称会自动认出来，也可以之后在设置里手动加别的 WiFi 名。");
             }
         } else {
             cardSetup.setVisibility(View.GONE);
@@ -491,7 +491,7 @@ public class MainActivity extends Activity {
                 Scheduler.refresh(MainActivity.this);
                 bind();
                 Toast.makeText(MainActivity.this,
-                        checked ? "明天休息，全部闹钟不响" : "明天正常上班", Toast.LENGTH_SHORT).show();
+                        checked ? "已开启明天休息：全部闹钟不响" : "已关闭明天休息：闹钟正常响", Toast.LENGTH_SHORT).show();
             }
         });
     }

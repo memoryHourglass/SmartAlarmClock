@@ -70,7 +70,7 @@
             android:paddingTop="5dp"
             android:paddingRight="11dp"
             android:paddingBottom="5dp"
-            android:text="睡哪 ›"
+            android:text="地点切换 ›"
             android:textColor="@color/accent_soft"
             android:textSize="11sp" />
     </LinearLayout>

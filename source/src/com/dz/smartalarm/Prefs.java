@@ -19,7 +19,7 @@ import java.util.Set;
 public class Prefs {
 
     public static final String DEFAULT_GROUP_ID = "g_sleep";
-    public static final String DEFAULT_GROUP_NAME = "睡哪";
+    public static final String DEFAULT_GROUP_NAME = "地点切换";
 
     /** 一个闹钟：时间 + 提醒文字（可为空） */
     public static class Alarm {
@@ -284,7 +284,7 @@ public class Prefs {
                 if (name == null || name.trim().isEmpty()) name = "地点";
                 int legacyMin = o.optInt("min", 7 * 60);
                 Place pl = new Place(id, name, legacyMin);
-                // 老版本没有 group 字段：放进默认互斥组「睡哪」（和以前“只有一个生效”一致）
+                // 老版本没有 group 字段：放进默认互斥组（和以前“只有一个生效”一致）
                 if (o.has("group")) pl.groupId = o.optString("group", "");
                 else pl.groupId = DEFAULT_GROUP_ID;
                 pl.enabled = o.optBoolean("enabled", true);
@@ -314,21 +314,27 @@ public class Prefs {
         return list;
     }
 
-    /** 从 v1.6 及以前的 home_* / dorm_* 迁移成两个地点 */
+    /**
+     * 首次安装的初始地点，以及旧版 home_* / dorm_* 配置的迁移。
+     * 默认只给两个通用示例「家 07:00」「公司 08:00」（同属默认互斥组），名字、时间和 WiFi 都可改。
+     */
     private List<Place> migrateOld() {
+        boolean legacy = sp.contains("home_ssid") || sp.contains("home_ssids")
+                || sp.contains("home_min") || sp.contains("dorm_ssid")
+                || sp.contains("dorm_ssids") || sp.contains("dorm_min");
         List<Place> list = new ArrayList<>();
-        Place home = new Place("home", "家", sp.getInt("home_min", 5 * 60 + 50));
+        Place home = new Place("home", "家", sp.getInt("home_min", 7 * 60));
         home.groupId = DEFAULT_GROUP_ID;
         home.ssids.addAll(names("home_ssids", "home_ssid"));
         home.normalize();
-        Place dorm = new Place("dorm", "公司宿舍", sp.getInt("dorm_min", 7 * 60));
-        dorm.groupId = DEFAULT_GROUP_ID;
-        dorm.ssids.addAll(names("dorm_ssids", "dorm_ssid"));
-        dorm.normalize();
+        Place company = new Place("dorm", "公司", sp.getInt("dorm_min", 8 * 60));
+        company.groupId = DEFAULT_GROUP_ID;
+        company.ssids.addAll(names("dorm_ssids", "dorm_ssid"));
+        company.normalize();
         list.add(home);
-        list.add(dorm);
+        list.add(company);
         if (!sp.contains("default_place")) {
-            sp.edit().putString("default_place", "dorm").apply();
+            sp.edit().putString("default_place", legacy ? "dorm" : "home").apply();
         }
         return list;
     }

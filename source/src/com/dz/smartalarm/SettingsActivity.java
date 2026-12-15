@@ -208,7 +208,7 @@ public class SettingsActivity extends Activity {
     }
 
     private void promptAddGroup() {
-        Util.promptText(this, "新建互斥组", "比如 睡哪 / 值班日 / 周末去处；同组地点只生效一个", "", false,
+        Util.promptText(this, "新建互斥组", "比如 家里还是公司 / 工作日与周末 / 值班日；同组地点只生效一个", "", false,
                 new Util.OnText() {
                     public void on(String name) {
                         if (name == null || name.trim().isEmpty()) return;
@@ -564,7 +564,7 @@ public class SettingsActivity extends Activity {
                                     new Util.OnTime() {
                                         public void on(final int min) {
                                             Util.promptText(SettingsActivity.this, "提醒文字（可留空）",
-                                                    "响铃时显示，比如 起床 / 带伞 / 吃药", "", true,
+                                                    "响铃时显示，比如 起床 / 开会 / 吃药 / 带伞", "", true,
                                                     new Util.OnText() {
                                                         public void on(String text) {
                                                             applyAlarmChoice(pl, replaceFirst, min, text, "新建");
@@ -601,7 +601,7 @@ public class SettingsActivity extends Activity {
         Util.pickTime(this, "修改闹钟 · " + pl.name, a.min, new Util.OnTime() {
             public void on(final int min) {
                 Util.promptText(SettingsActivity.this, "提醒文字（可留空）",
-                        "响铃时显示，比如 起床 / 带伞 / 吃药", a.label, true, new Util.OnText() {
+                        "响铃时显示，比如 起床 / 开会 / 吃药 / 带伞", a.label, true, new Util.OnText() {
                             public void on(String text) {
                                 prefs.updateAlarm(pl.id, a.id, min, text);
                                 Scheduler.refresh(SettingsActivity.this);
@@ -619,7 +619,7 @@ public class SettingsActivity extends Activity {
 
     /** groupHolder 非空时直接指定互斥组（"" 表示常驻）；null 时让用户选组 */
     private void promptNewPlaceFlow(final String[] groupHolder) {
-        Util.promptText(this, "新增地点", "给这个地点起个标签名，如 父母家 / 出差酒店 / 吃药提醒",
+        Util.promptText(this, "新增地点", "给这个地点起个标签名，如 家 / 公司 / 学校 / 父母家 / 出差酒店",
                 "", false, new Util.OnText() {
                     public void on(String name) {
                         if (name == null || name.trim().isEmpty()) return;

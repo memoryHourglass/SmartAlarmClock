@@ -40,7 +40,7 @@ public class AlarmActivity extends Activity {
         Prefs.Place pl = p.place(pid);
         String label = p.ringLabel();
         tvWhere.setText((label == null || label.trim().isEmpty())
-                ? pl.name + " 起床时间到"
+                ? pl.name + " · 闹钟时间到"
                 : pl.name + " · " + label.trim());
 
         // 保险：万一响铃服务没起来，这里再拉一次

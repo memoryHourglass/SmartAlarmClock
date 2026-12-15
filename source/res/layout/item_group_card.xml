@@ -22,7 +22,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:fontFamily="sans-serif-medium"
-            android:text="睡哪"
+            android:text="地点切换"
             android:textColor="@color/white"
             android:textSize="15sp" />
 
